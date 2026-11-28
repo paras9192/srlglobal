@@ -1,0 +1,356 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* SRL Global palette: navy (primary) from the srl inc wordmark + turquoise (accent) from the logo tiles */
+  --color-p900: #182a3d;
+  --color-p800: #22384f;
+  --color-p700: #34506e;
+  --color-p100: #e4edf4;
+  --color-p50: #f4f8fa;
+  --color-accent: #159c96;
+  --color-accent2: #5fd6cf;
+  --color-turq: #2ec4bd;
+  --color-ink: #17222e;
+  --color-muted: #5a6876;
+  --color-line: #e2e8ee;
+  /* legacy aliases used across components */
+  --color-brand: #159c96;
+  --color-brand-dark: #0f7d78;
+  --color-brand-light: #e2f7f5;
+  --color-navy: #34506e;
+  --color-navy-dark: #182a3d;
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-dm-serif);
+  --font-script: var(--font-allura);
+}
+
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow: 0 18px 40px -22px rgba(24, 42, 61, 0.4);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+.container-x {
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 28px;
+  }
+}
+
+@layer components {
+/* ---------- Type ---------- */
+.eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 10px;
+}
+.h2 {
+  font-family: var(--font-dm-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  color: var(--color-p900);
+}
+.shine {
+  background: linear-gradient(100deg, #0f7d78, var(--color-accent2) 45%, #0f7d78);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+@keyframes shine {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 40px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.5s var(--ease);
+}
+.btn:hover::before {
+  transform: none;
+}
+.btn svg {
+  transition: transform 0.4s var(--ease);
+}
+.btn:hover svg {
+  transform: translateX(4px);
+}
+.btn-primary {
+  background: var(--color-p800);
+  color: #fff;
+  box-shadow: 0 10px 24px -12px rgba(34, 56, 79, 0.7);
+}
+.btn-primary::before {
+  background: var(--color-accent);
+}
+.btn-outline {
+  border: 1.5px solid var(--color-p800);
+  color: var(--color-p800);
+}
+.btn-outline::before {
+  background: var(--color-p800);
+}
+.btn-outline:hover {
+  color: #fff;
+}
+.btn-ghost {
+  border: 1.5px solid var(--color-accent2);
+  color: #fff;
+}
+.btn-ghost::before {
+  background: var(--color-accent);
+}
+.btn-light {
+  background: #fff;
+  color: var(--color-p900);
+}
+.btn-light::before {
+  background: var(--color-accent2);
+}
+.btn-sm {
+  padding: 9px 18px;
+  font-size: 0.82rem;
+}
+
+/* ---------- Sections ---------- */
+.sec {
+  padding: 72px 0;
+  position: relative;
+  scroll-margin-top: 80px;
+}
+@media (min-width: 768px) {
+  .sec {
+    padding: 100px 0;
+  }
+}
+.sec.alt {
+  background: var(--color-p50);
+}
+.sec.dark {
+  background: linear-gradient(160deg, var(--color-p900), #1d3349 60%, var(--color-p800));
+  color: #fff;
+  overflow: hidden;
+}
+.sec.dark .h2 {
+  color: #fff;
+}
+.sec.dark .lead {
+  color: #b9c9d8;
+}
+.lead {
+  color: var(--color-muted);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  padding: 22px 20px;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  transition: transform 0.6s var(--ease), box-shadow 0.6s, border-color 0.6s;
+}
+@media (min-width: 768px) {
+  .card {
+    padding: 30px 26px;
+  }
+}
+.card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--color-p700), var(--color-accent2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+  border-color: #cfdbe6;
+}
+.card:hover::after {
+  transform: scaleX(1);
+}
+.card-title {
+  color: var(--color-p900);
+}
+.card-text {
+  color: var(--color-muted);
+}
+.card-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: var(--color-p100);
+  color: var(--color-p700);
+  margin-bottom: 16px;
+  transition: background 0.4s, color 0.4s;
+}
+.card:hover .card-icon {
+  background: var(--color-p800);
+  color: var(--color-accent2);
+}
+.sec.dark .card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.sec.dark .card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(95, 214, 207, 0.35);
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.6);
+}
+.sec.dark .card-title {
+  color: #fff;
+}
+.sec.dark .card-text {
+  color: #b9c9d8;
+}
+.sec.dark .card-icon {
+  background: rgba(95, 214, 207, 0.12);
+  color: var(--color-accent2);
+}
+.sec.dark .card:hover .card-icon {
+  background: var(--color-accent);
+  color: var(--color-p900);
+}
+
+/* ---------- Page hero ---------- */
+.page-hero {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: flex-end;
+  padding: 150px 0 110px;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(900px 400px at 85% 10%, rgba(46, 196, 189, 0.32), transparent 60%),
+    linear-gradient(100deg, var(--color-p900) 0%, #20384f 55%, #2b5670);
+}
+
+/* ---------- Scroll reveal ---------- */
+/* hidden until RevealObserver animates it in (Web Animations, no class toggle); only when JS runs (see layout) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .shine,
+  .rise,
+  .hero-zoom {
+    animation: none;
+  }
+}
+
+/* above-the-fold entrance: CSS only, so it never waits on hydration */
+.rise {
+  animation: rise 0.9s var(--ease) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* slow drift on the home hero photo */
+.hero-zoom {
+  animation: hero-zoom 18s var(--ease) both;
+}
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* horizontal facility scroller */
+.scroller {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+}
+.scroller > * {
+  flex: 0 0 min(260px, 78vw);
+  scroll-snap-align: start;
+}
+
+/* ---------- WhatsApp button ---------- */
+.btn-wa {
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 10px 24px -12px rgba(37, 211, 102, 0.8);
+}
+.btn-wa::before {
+  background: #128c4b;
+}
+
+/* ---------- Packing strip ---------- */
+.pack-tile {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.6s var(--ease), box-shadow 0.6s;
+}
+.pack-tile:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+}

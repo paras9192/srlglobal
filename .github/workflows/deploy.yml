@@ -1,0 +1,51 @@
+# Builds the static site, uploads srlglobal-site.zip to Hostinger over SSH and
+# extracts it into the SRL Global domain's public_html, on every push to main.
+# Needs one repo secret: SSH_PASSWORD (Settings → Secrets and variables → Actions).
+# Same Hostinger account as SRL Life. TODO: set REMOTE_DIR to the real domain once it is added in Hostinger.
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  SSH_HOST: 31.170.166.79
+  SSH_PORT: 65002
+  SSH_USER: u826059570
+  REMOTE_DIR: domains/srlglobal.com/public_html
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build and zip
+        run: npm run zip
+
+      - run: sudo apt-get install -y sshpass
+
+      - name: Upload zip and extract into public_html
+        env:
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
+        run: |
+          opts="-o StrictHostKeyChecking=accept-new"
+          sshpass -e scp $opts -P "$SSH_PORT" srlglobal-site.zip "$SSH_USER@$SSH_HOST:srlglobal-site.zip"
+          sshpass -e ssh $opts -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "
+            set -e
+            test -d '$REMOTE_DIR' || { echo 'Missing $REMOTE_DIR on server'; exit 1; }
+            unzip -oq srlglobal-site.zip -d '$REMOTE_DIR'
+            rm srlglobal-site.zip
+          "
