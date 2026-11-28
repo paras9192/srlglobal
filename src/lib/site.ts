@@ -4,7 +4,7 @@ export const site = {
   tagline: "Saving Lives Globally",
   // Used only for absolute URLs in SEO tags (canonical, sitemap, JSON-LD, social previews).
   // TODO: confirm the domain. Set NEXT_PUBLIC_SITE_URL on the host to override.
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://srlglobal.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://global.srldrugs.com").replace(/\/$/, ""),
   description:
     "Start your own pharma business with SRL Global: PCD pharma franchise and third-party manufacturing of medicines under your own brand, with world-class quality and packing.",
   // Same sales line as SRL Life until SRL Global gets its own number.

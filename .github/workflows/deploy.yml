@@ -1,7 +1,8 @@
 # Builds the static site, uploads srlglobal-site.zip to Hostinger over SSH and
-# extracts it into the SRL Global domain's public_html, on every push to main.
+# extracts it into the global.srldrugs.com subdomain's folder, on every push to main.
 # Needs one repo secret: SSH_PASSWORD (Settings → Secrets and variables → Actions).
-# Same Hostinger account as SRL Life. TODO: set REMOTE_DIR to the real domain once it is added in Hostinger.
+# Same Hostinger account as SRL Life. Hostinger keeps a subdomain either in its own
+# domains/<sub>/public_html or in a folder inside the parent's public_html; the first that exists is used.
 name: Deploy to Hostinger
 
 on:
@@ -17,7 +18,7 @@ env:
   SSH_HOST: 31.170.166.79
   SSH_PORT: 65002
   SSH_USER: u826059570
-  REMOTE_DIR: domains/srlglobal.com/public_html
+  REMOTE_DIRS: domains/global.srldrugs.com/public_html domains/srldrugs.com/public_html/global
 
 jobs:
   deploy:
@@ -45,7 +46,10 @@ jobs:
           sshpass -e scp $opts -P "$SSH_PORT" srlglobal-site.zip "$SSH_USER@$SSH_HOST:srlglobal-site.zip"
           sshpass -e ssh $opts -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "
             set -e
-            test -d '$REMOTE_DIR' || { echo 'Missing $REMOTE_DIR on server'; exit 1; }
-            unzip -oq srlglobal-site.zip -d '$REMOTE_DIR'
+            dir=''
+            for d in $REMOTE_DIRS; do test -d \"\$d\" && { dir=\"\$d\"; break; }; done
+            test -n \"\$dir\" || { echo 'None of these exist on the server: $REMOTE_DIRS'; exit 1; }
+            echo \"Deploying into \$dir\"
+            unzip -oq srlglobal-site.zip -d \"\$dir\"
             rm srlglobal-site.zip
           "

@@ -22,5 +22,6 @@ PCD pharma franchise and third-party (own brand) manufacturing site for the SRL 
 
 ## Status (2026-11-27)
 - All 13 pages built; every nav/footer link works. Checked with a link crawl and a Playwright click-through (desktop + 390px phone: nav, dropdown, mobile menu, chat, form → WhatsApp, product search/enquiry, FAQs, downloads).
+- Deploys to https://global.srldrugs.com (subdomain in SRL Life's Hostinger account) via `.github/workflows/deploy.yml` on every push to `main`; repo github.com/paras9192/srlglobal.
 - Not built yet (planned, not linked anywhere): /faqs, /blogs, PCD state pages.
-- Open questions for the owner: site name (SRL Global vs SRL Inc), domain (placeholder `srlglobal.com` in `site.url`), separate WhatsApp number or SRL Life's, original logo file, OK to reuse SRL Life photos and catalogue, which claims are true, deployment (Hostinger account, GitHub repo).
+- Open questions for the owner: site name (SRL Global vs SRL Inc), separate WhatsApp number or SRL Life's, original logo file, OK to reuse SRL Life photos and catalogue, which claims are true.
