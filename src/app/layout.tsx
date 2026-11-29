@@ -9,9 +9,10 @@ import { JsonLd } from "@/components/ui";
 import { site } from "@/lib/site";
 import { defaultOgImage, orgId } from "@/lib/seo";
 import { pages } from "@/content/pages";
+import { locationPath, locationSlugs } from "@/content/locations";
 
 // Routes that start with the dark PageHero (header sits transparent over them).
-const darkHeroPaths = ["/products", "/contact", ...pages.map((p) => `/${p.slug}`)];
+const darkHeroPaths = ["/products", "/contact", ...pages.map((p) => `/${p.slug}`), ...locationSlugs.map(locationPath)];
 
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 const dmSerif = DM_Serif_Display({ variable: "--font-dm-serif", subsets: ["latin"], weight: "400" });

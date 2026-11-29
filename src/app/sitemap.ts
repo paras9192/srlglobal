@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { pages } from "@/content/pages";
+import { locationPath, locationSlugs } from "@/content/locations";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -15,5 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pages.map((p) => ({ url: url(`/${p.slug}`), lastModified: date(p.updated), changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: url("/products"), lastModified: date("2026-11-27"), changeFrequency: "monthly", priority: 0.8 },
     { url: url("/contact"), changeFrequency: "yearly", priority: 0.6 },
+    ...locationSlugs.map((slug) => ({ url: url(locationPath(slug)), lastModified: date("2026-11-29"), changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
 }

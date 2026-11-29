@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import type { CardItem } from "@/components/ui";
 import { audienceMessages } from "@/lib/site";
+import { aboutKm, localCities, locationPath, states } from "./locations";
 
 export type PageSection = {
   id?: string;
@@ -20,6 +21,8 @@ export type PageSection = {
   image?: string;
   /** Shows the grid of real pack shots. */
   packs?: boolean;
+  /** Compact grid of links, e.g. the cities on a location page. */
+  links?: { label: string; href: string; note?: string }[];
 };
 
 export type ContentPage = {
@@ -140,7 +143,7 @@ export const pages: ContentPage[] = [
   },
   {
     slug: "pcd-pharma-franchise",
-    updated,
+    updated: "2026-11-29",
     serviceType: "PCD pharma franchise",
     seoTitle: "PCD Pharma Franchise Company in India",
     description:
@@ -192,6 +195,23 @@ export const pages: ContentPage[] = [
           { title: "Place your first order", text: "We manufacture, test and pack your order." },
           { title: "Start selling", text: "Stock arrives with invoice and batch documents." },
         ],
+      },
+      {
+        id: "near-moradabad",
+        eyebrow: "Near Moradabad",
+        title: "PCD Franchise in Moradabad and Towns Within 100 km",
+        intro: "The SRL group's sales team is based in Moradabad. Pick your town for local details.",
+        links: [
+          { label: "Moradabad", href: locationPath("moradabad") },
+          ...localCities.map((x) => ({ label: x.name, href: locationPath(x.slug), note: aboutKm(x.km) })),
+        ],
+      },
+      {
+        id: "states",
+        eyebrow: "Across India",
+        title: "PCD Pharma Franchise in Every State",
+        intro: "We dispatch across India. Pick your state to see the cities we cover there.",
+        links: states.map((s) => ({ label: s.name, href: locationPath(s.slug), note: s.region })),
       },
     ],
     cta: { title: "Become an SRL Global PCD partner", text: "Tell us your area and the products you want to market. We will share the range, prices and terms." },

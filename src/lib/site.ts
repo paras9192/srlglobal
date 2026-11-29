@@ -66,6 +66,8 @@ export const footerLinks = [
   { label: "For Hospitals", href: "/for-hospitals" },
   { label: "For Medical Stores", href: "/for-medical-stores" },
   { label: "For Distributors", href: "/for-distributors" },
+  { label: "PCD Franchise in Moradabad", href: "/pcd-pharma-franchise/moradabad" },
+  { label: "PCD Franchise by State", href: "/pcd-pharma-franchise#states" },
   { label: "Products", href: "/products" },
   { label: "Quality", href: "/quality" },
   { label: "About", href: "/about" },

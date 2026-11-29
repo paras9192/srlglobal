@@ -1,4 +1,5 @@
 import { pages } from "@/content/pages";
+import { localCities, locationPath, states } from "@/content/locations";
 import { homeFaqs } from "@/content/faqs";
 import { site } from "@/lib/site";
 import { totalProducts } from "@/lib/catalog";
@@ -20,6 +21,10 @@ export function GET() {
     ...pages.map((p) => link(`/${p.slug}`, p.seoTitle, p.description)),
     link("/products", "Product List", "Searchable list of formulations by category and dosage form."),
     link("/contact", "Contact", `Call or WhatsApp ${site.phone}, or the enquiry form.`),
+    "",
+    "## PCD franchise by location",
+    link(locationPath("moradabad"), "PCD Pharma Franchise in Moradabad", `Moradabad, where the SRL group's sales team is based, and towns within 100 km: ${localCities.map((x) => x.name).join(", ")}.`),
+    ...states.map((s) => link(locationPath(s.slug), `PCD Pharma Franchise in ${s.name}`, `PCD franchise and own-brand manufacturing in ${s.name}${s.cities.length >= 2 ? `, with pages for ${s.cities.length} of its cities` : ""}.`)),
     "",
     "## FAQ",
     ...homeFaqs.flatMap((f) => [`### ${f.q}`, f.a, ""]),

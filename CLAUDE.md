@@ -23,5 +23,6 @@ PCD pharma franchise and third-party (own brand) manufacturing site for the SRL 
 ## Status (2026-11-27)
 - All 13 pages built; every nav/footer link works. Checked with a link crawl and a Playwright click-through (desktop + 390px phone: nav, dropdown, mobile menu, chat, form → WhatsApp, product search/enquiry, FAQs, downloads).
 - Deploys to https://global.srldrugs.com (subdomain in SRL Life's Hostinger account) via `.github/workflows/deploy.yml` on every push to `main`; repo github.com/paras9192/srlglobal.
-- Not built yet (planned, not linked anywhere): /faqs, /blogs, PCD state pages.
+- Location pages (2026-11-29): 198 pages at `/pcd-pharma-franchise/<place>/`, built by `src/app/[slug]/[place]/page.tsx` from `src/content/locations.ts` (36 states/UTs, major cities, and 27 towns within 100 km of Moradabad, with distances worked out from coordinates) via `src/content/locationPages.ts`. A state with fewer than two cities gets no city pages. Keep the city list to places that matter (doorway-page risk). The franchise page links to all of them; sitemap, llms.txt and the header pick them up. "SRL group's sales team is based in Moradabad" comes from SRL Life's site; confirm it holds for SRL Global, and add the address to `site.address` when there is one.
+- Not built yet (planned, not linked anywhere): /faqs, /blogs.
 - Open questions for the owner: site name (SRL Global vs SRL Inc), separate WhatsApp number or SRL Life's, original logo file, OK to reuse SRL Life photos and catalogue, which claims are true.
