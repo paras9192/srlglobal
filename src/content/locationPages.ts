@@ -19,7 +19,7 @@ export type LocationPage = {
   areaServed: { "@type": string; name: string; containedInPlace?: { "@type": string; name: string } };
 };
 
-const updated = "2026-11-29";
+export const locationUpdated = "2026-12-27";
 
 const heroImages = [
   "/photos/p-capsules.jpg",
@@ -76,7 +76,7 @@ function audienceCards(place: string): PageSection {
     cols: 4,
     cards: [
       { icon: Truck, title: "Distributors", text: `Add a reliable range for your customers in ${place}.`, href: "/for-distributors" },
-      { icon: Rocket, title: "Medical Reps", text: "Turn the doctors you know into a business of your own.", href: "/start-your-pharma-business" },
+      { icon: Rocket, title: "Medical Reps", text: "Compare PCD and own-brand costs for your first order.", href: "/for-medical-representatives" },
       { icon: Stethoscope, title: "Doctors & Hospitals", text: "A brand of your own for your practice or pharmacy.", href: "/for-doctors" },
       { icon: Store, title: "Medical Stores", text: "Your own brand on your own shelf.", href: "/for-medical-stores" },
     ],
@@ -108,11 +108,11 @@ function sharedFaqs(place: string, stateName: string): Faq[] {
     },
     {
       q: `What licences do I need to start a pharma franchise in ${stateName}?`,
-      a: `To stock and sell medicines in ${stateName} you need a wholesale drug licence from the state drugs control authority, and GST registration, both in your firm's name. Once you have them, SRL Global supplies your range with an invoice and batch documents for your records.`,
+      a: `Check with the drug control authority in ${stateName} which licences apply to the products you plan to stock and distribute. Describe your premises and whether you will supply retailers or sell directly. Ask a tax adviser to confirm GST registration requirements for your firm.`,
     },
     {
       q: `Who can take a PCD pharma franchise in ${place}?`,
-      a: `Distributors, stockists, medical representatives, pharmacists and pharma marketing companies in ${place} can take an SRL Global PCD franchise. Doctors, hospitals and medical stores can also launch their own brand through third-party manufacturing. You need a drug licence, GST and a market you know.`,
+      a: `Distributors, stockists, medical representatives, pharmacists and pharma marketing companies in ${place} can take an SRL Global PCD franchise. Doctors, hospitals and medical stores can also launch their own brand through third-party manufacturing. Confirm eligibility and territory availability with our team.`,
     },
   ];
 }
@@ -160,7 +160,7 @@ function statePage(s: State, i: number): LocationPage {
   return {
     page: {
       slug: locationPath(s.slug).slice(1),
-      updated,
+      updated: locationUpdated,
       serviceType: "PCD pharma franchise",
       seoTitle: `PCD Pharma Franchise in ${s.name}`,
       description: fit(
@@ -238,6 +238,12 @@ function cityPage(x: CityPlace, i: number): LocationPage {
   ];
 
   const faqs = sharedFaqs(x.name, s.name);
+  if (x.slug === "bareilly") {
+    faqs.unshift({
+      q: "Does a Bareilly PCD franchise also cover Badaun or Rampur?",
+      a: "Ask for each area separately. Send the Moradabad sales team your Bareilly delivery PIN code and list any routes into Badaun or Rampur. Request written confirmation of the towns, products and exclusivity terms covered by the offer.",
+    });
+  }
   if (x.local && !isBase)
     faqs.push({
       q: `How far is ${x.name} from Moradabad?`,
@@ -248,10 +254,12 @@ function cityPage(x: CityPlace, i: number): LocationPage {
   return {
     page: {
       slug: locationPath(x.slug).slice(1),
-      updated,
+      updated: locationUpdated,
       serviceType: "PCD pharma franchise",
       seoTitle: title,
-      description: fit(
+      description: x.slug === "bareilly"
+        ? "Looking for a PCD pharma franchise in Bareilly? Ask SRL Global’s Moradabad team about territory availability, product prices and delivery to your PIN code."
+        : fit(
         `PCD pharma franchise and third-party manufacturing in ${label(x)}, ${where}.${tail} Enquire on WhatsApp.`,
         `PCD pharma franchise and third-party manufacturing in ${label(x)}, ${where}.${tail}`,
         `PCD pharma franchise and third-party manufacturing in ${label(x)}, ${s.name}.${tail}`,

@@ -56,17 +56,72 @@ const updated = "2026-11-27";
 
 export const pages: ContentPage[] = [
   {
+    slug: "for-medical-representatives",
+    updated: "2026-12-27",
+    seoTitle: "How to Start a Pharma Company as a Medical Representative",
+    description: "New to pharma sales? Compare a PCD franchise with launching your own brand in India. Plan your territory, first order and working capital with SRL Global.",
+    message: audienceMessages.mr,
+    hero: {
+      eyebrow: "For Medical Representatives in India",
+      title: "Start Your Own Pharma Company as an MR",
+      intro: "As a medical representative (MR), you can market an existing range through a PCD franchise or hire a third-party manufacturer to make medicines under your own brand. Neither route requires you to own a factory.",
+      image: "/photos/srl-packing-team.jpg",
+    },
+    sections: [
+      {
+        title: "Which route fits your first territory?",
+        cols: 2,
+        cards: [
+          { icon: Truck, title: "PCD franchise", text: "Choose this route if you want a ready product range. Ask which products are available in your district, what the first order costs and how reorders work.", href: "/pcd-pharma-franchise" },
+          { icon: Tag, title: "Your own brand", text: "Choose third-party manufacturing if you want your name on the pack. Compare minimum batches, artwork costs and dispatch dates for each product.", href: "/third-party-manufacturing" },
+        ],
+      },
+      {
+        title: "How to plan your first order",
+        steps: [
+          { title: "Map a sales route", text: "Choose a district and list the towns you can visit regularly. Set a weekly travel budget." },
+          { title: "Check demand", text: "Ask local stockists which pack sizes move regularly and how often they reorder. Use those estimates to shortlist products." },
+          { title: "Check requirements", text: "Confirm the registrations and licences for your planned activities with your state drug control office and a tax adviser before trading." },
+          { title: "Compare quotes", text: "Request prices for the same strength, form and pack size. Check whether freight and packaging are included." },
+          { title: "Plan replenishment", text: "Compare the time needed to sell the minimum order with shelf life, customer payment terms and reorder lead time." },
+        ],
+      },
+      {
+        title: "How much stock can you sell in a month?",
+        intro: "Suppose five outlets each expect to buy four boxes a month. That gives you an estimate of 20 boxes a month. A quote for 60 boxes would tie up three months of stock at that pace. This example illustrates the calculation only.",
+        image: "/photos/p-tablets.jpg",
+        list: [
+          "For each product, multiply the quoted price per box by the number of boxes.",
+          "Add freight, any separate artwork charges and other upfront costs.",
+          "Allow for travel and reorders before customers pay their invoices.",
+          "If sales are slower than expected, check how long your cash will last.",
+        ],
+      },
+      {
+        title: "What to send SRL Global",
+        intro: "For example, “I’m a new MR in Bareilly. I’m comparing a PCD franchise with my own brand. Please check territory availability and quote for the attached product list, including pack sizes, minimum orders and repeat supply times.”",
+        links: [
+          { label: "Shortlist products", href: "/products" },
+          { label: "Compare packaging", href: "/your-brand-packaging" },
+          { label: "Review quality checks", href: "/quality" },
+          { label: "Business setup guide", href: "/start-your-pharma-business" },
+        ],
+      },
+    ],
+    cta: { title: "Discuss your first order", text: "Send your district and shortlist on WhatsApp to compare the two routes." },
+  },
+  {
     slug: "start-your-pharma-business",
-    updated,
+    updated: "2026-12-27",
     seoTitle: "How to Start Your Own Pharma Business in India",
     description:
       "Start your own pharma company with SRL Global. Choose PCD franchise or your own brand, and we guide you from products and branding to manufacturing and dispatch.",
     message: audienceMessages.founder,
     hero: {
       eyebrow: "Start Your Pharma Business",
-      title: "Your Own Pharma Company Starts With One Step",
+      title: "How to Start a Pharma Business in India",
       intro:
-        "You already know the doctors, the chemists and the market. We bring the factory, the quality team and the packing line. Together, we put your name on medicines patients trust.",
+        "Choose your market, check local business requirements and compare a PCD franchise with launching your own brand. SRL Global helps you select products, plan packaging and arrange supply.",
       image: "/photos/srl-packing-team.jpg",
       script: "Your Dream, Our Promise",
     },
@@ -87,6 +142,7 @@ export const pages: ContentPage[] = [
       {
         eyebrow: "Two Ways to Start",
         title: "Pick the Path That Fits You",
+        links: [{ label: "Guide for medical representatives", href: "/for-medical-representatives" }],
         cols: 2,
         cards: [
           {
@@ -111,7 +167,7 @@ export const pages: ContentPage[] = [
         cards: [
           { icon: Target, title: "Your Market", text: "Which city, which doctors, chemists or hospitals you will sell to." },
           { icon: Tag, title: "Your Brand Name", text: "A name you are proud of. We bring it to life on the pack." },
-          { icon: FileText, title: "Your Licences", text: "A drug licence and GST registration for your firm, as your state requires." },
+          { icon: FileText, title: "Your Licences", text: "Check which drug licences and GST requirements apply to your business." },
           { icon: Boxes, title: "A Starting List", text: "A few fast-moving products to begin with. Add more as you grow." },
         ],
       },
@@ -143,23 +199,24 @@ export const pages: ContentPage[] = [
   },
   {
     slug: "pcd-pharma-franchise",
-    updated: "2026-11-29",
+    updated: "2026-12-27",
     serviceType: "PCD pharma franchise",
     seoTitle: "PCD Pharma Franchise Company in India",
     description:
-      "Take a PCD pharma franchise with SRL Global: 2,000+ formulations to choose from, made, tested and packed in our factory and dispatched across India with batch documents.",
+      "Become an SRL Global PCD partner in India. Browse 2,000+ formulations and ask about franchise availability, first-order pricing and terms for your district.",
     message: audienceMessages.pcd,
     hero: {
       eyebrow: "PCD Pharma Franchise",
-      title: "Grow Your Own Pharma Business in Your Area",
-      intro: "Market a ready range of quality medicines in your territory. We manufacture, test, pack and dispatch, so you can focus on doctors, chemists and sales.",
+      title: "Become a PCD Pharma Franchise Partner in India",
+      intro: "As a PCD partner, you market SRL Global’s existing range in your area. We manufacture, test, pack and dispatch your order. Send your district and preferred products to check availability and prices.",
       image: "/photos/p-capsules.jpg",
       script: "Your Area, Your Business",
     },
     sections: [
       {
         eyebrow: "What You Get",
-        title: "Everything a PCD Partner Needs",
+        title: "What to check before taking a PCD franchise",
+        intro: "Ask for the towns and products covered in writing. Confirm whether rights are exclusive, how long they last and whether renewal depends on order targets. Compare the first order and repeat order terms separately.",
         cards: [
           { icon: Boxes, title: "A Wide Range", text: "2,000+ formulations across 22 therapeutic categories to build your list from.", href: "/products" },
           { icon: Tag, title: "Your Brand Name", text: "Want your own brand too? Products can be packed in your artwork and labels.", href: "/third-party-manufacturing" },
@@ -181,7 +238,7 @@ export const pages: ContentPage[] = [
         title: "Who Takes a PCD Franchise With Us",
         cards: [
           { icon: Truck, title: "Distributors & Stockists", text: "Add a reliable range to the products you already supply.", href: "/for-distributors" },
-          { icon: Rocket, title: "Medical Reps Starting Out", text: "Turn your contacts with doctors into a business of your own.", href: "/start-your-pharma-business" },
+          { icon: Rocket, title: "Medical Reps Starting Out", text: "Plan your territory and estimate your first stock order.", href: "/for-medical-representatives" },
           { icon: Handshake, title: "PCD Companies", text: "Fill the gaps in your list with products from one factory." },
         ],
       },
@@ -218,23 +275,34 @@ export const pages: ContentPage[] = [
   },
   {
     slug: "third-party-manufacturing",
-    updated,
+    updated: "2026-12-27",
     serviceType: "Third-party pharmaceutical manufacturing",
-    seoTitle: "Third-Party Pharma Manufacturing Under Your Own Brand",
+    seoTitle: "Third-Party Pharma Manufacturing in India",
     description:
-      "Get medicines made under your own brand with SRL Global third-party manufacturing: tablets, capsules, syrups and more, tested batch by batch and packed in your artwork.",
+      "Request a third-party pharma manufacturing quote for tablets, capsules or syrups under your brand. Check pack options, minimum quantities and dispatch times.",
     message: audienceMessages.thirdParty,
     hero: {
       eyebrow: "Third-Party Manufacturing",
-      title: "Your Brand. Our Factory.",
-      intro: "Choose the products, give them your name, and we manufacture, test and pack them for you, ready to sell.",
+      title: "Third-Party Pharma Manufacturing for Your Brand",
+      intro: "SRL Global manufactures, tests and packs medicines for pharma companies and new brand owners in India. Choose a formulation from our catalogue or send your own specifications for review.",
       image: "/photos/blister-line.jpg",
       script: "Your Name on Every Pack",
     },
     sections: [
       {
+        eyebrow: "Contract Manufacturing",
+        title: "How to request a manufacturing quote",
+        intro: "Send one line per product with the composition, strength, dosage form, pack size and number of packs. Include the delivery city and whether you have artwork ready.",
+        cols: 3,
+        cards: [
+          { icon: Search, title: "Choose a formulation", text: "Search the product list and add the items you want to a WhatsApp enquiry.", href: "/products" },
+          { icon: Package, title: "Specify the pack", text: "For example, 100 boxes of 10 strips with 10 tablets per strip means 10,000 tablets. Specify blister or Alu-Alu packing.", href: "/your-brand-packaging" },
+          { icon: ClipboardList, title: "Compare the offer", text: "Ask for the minimum order quantity (MOQ), price per pack, artwork charges, freight and dispatch time after approval." },
+        ],
+      },
+      {
         eyebrow: "What We Do",
-        title: "Everything Your Brand Needs, Under One Roof",
+        title: "Manufacturing, testing and packaging",
         cards: [
           { icon: Factory, title: "Manufacturing", text: "Your products made in our facility to agreed specifications." },
           { icon: FlaskConical, title: "Your Composition", text: "Choose from our formulations or share your own composition." },
@@ -274,7 +342,7 @@ export const pages: ContentPage[] = [
         ],
       },
     ],
-    cta: { title: "Let's put your name on the pack", text: "Share the products you have in mind. We will come back with samples and pricing." },
+    cta: { title: "Request a third-party manufacturing quote", text: "Share the products you have in mind. We will come back with samples and pricing." },
   },
   {
     slug: "your-brand-packaging",

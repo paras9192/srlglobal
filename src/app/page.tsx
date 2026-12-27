@@ -56,11 +56,11 @@ const audiences: Audience[] = [
   },
   {
     icon: Rocket,
-    tag: "First-Time Founders",
-    title: "Medical reps and pharmacists ready to start",
-    text: "From your first brand name to your first dispatch, we walk you through every step of starting a pharma company.",
-    message: audienceMessages.founder,
-    href: "/start-your-pharma-business",
+    tag: "Medical Representatives",
+    title: "Start your own pharma company as an MR",
+    text: "Plan your first territory, compare PCD and own-brand costs, and build a shortlist for your first order.",
+    message: audienceMessages.mr,
+    href: "/for-medical-representatives",
   },
 ];
 
@@ -82,7 +82,7 @@ const services = [
   {
     eyebrow: "Your brand, our factory",
     title: "Third-Party Manufacturing",
-    who: "For doctors, hospitals, medical stores and brand owners.",
+    who: "For pharma companies and founders launching their own brands.",
     image: "/photos/blister-line.jpg",
     points: [
       "Your brand name on every strip, bottle and carton",
@@ -123,8 +123,8 @@ export default function Home() {
               <span className="block text-accent">Pharma Business.</span>
             </h1>
             <p className="mt-5 max-w-[34rem] text-[1.02rem] leading-relaxed text-muted md:text-[1.12rem]">
-              Launch medicines under your own brand name. We manufacture them, test every batch and pack them to
-              world-class standards, so you can focus on your doctors, patients and customers.
+              Join SRL Global as a PCD partner or have medicines made under your own brand. We work with
+              medical representatives, distributors and pharma companies across India.
             </p>
             <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row">
               <a href={whatsappLink()} target="_blank" rel="noopener" className="btn btn-wa justify-center">
@@ -135,9 +135,15 @@ export default function Home() {
               </Link>
             </div>
             <ul className="mt-9 flex flex-wrap gap-2" aria-label="Who we work with">
-              {audiences.map(({ icon: Icon, tag }) => (
-                <li key={tag} className="flex items-center gap-1.5 rounded-full border border-line bg-white py-1.5 pl-2 pr-3 text-[0.78rem] font-semibold text-p900">
-                  <Icon className="h-4 w-4 text-accent" aria-hidden /> {tag}
+              {[
+                { icon: Truck, tag: "PCD Partners", href: "/pcd-pharma-franchise" },
+                { icon: Rocket, tag: "Medical Representatives", href: "/for-medical-representatives" },
+                { icon: Factory, tag: "Third-Party Manufacturing", href: "/third-party-manufacturing" },
+              ].map(({ icon: Icon, tag, href }) => (
+                <li key={tag}>
+                  <Link href={href} className="flex hover:border-accent hover:text-accent items-center gap-1.5 rounded-full border border-line bg-white py-1.5 pl-2 pr-3 text-[0.78rem] font-semibold text-p900">
+                    <Icon className="h-4 w-4 text-accent" aria-hidden /> {tag}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -223,7 +229,7 @@ export default function Home() {
         <SectionHeading
           eyebrow="Who We Serve"
           title="Your Own Brand, Whoever You Are"
-          intro="Doctors, hospitals, medical stores, distributors and first-time founders: each gets a plan that fits, and a WhatsApp message already typed for them."
+          intro="Find a starting point for your business, from a first sales territory to an established pharmacy."
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {audiences.map(({ icon: Icon, tag, title, text, message, href, wide }, i) => (

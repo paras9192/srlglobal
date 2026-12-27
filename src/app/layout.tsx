@@ -18,7 +18,7 @@ const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 const dmSerif = DM_Serif_Display({ variable: "--font-dm-serif", subsets: ["latin"], weight: "400" });
 const allura = Allura({ variable: "--font-allura", subsets: ["latin"], weight: "400" });
 
-const homeTitle = "SRL Global | Start Your Own Pharma Business: PCD Franchise & Third-Party Manufacturing";
+const homeTitle = "PCD Pharma Franchise & Third-Party Manufacturing | SRL Global";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

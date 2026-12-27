@@ -35,10 +35,24 @@ export const homeFaqs: Faq[] = [
 
 /** Extra FAQs per content page, keyed by slug. Same rules as the homepage FAQs. */
 export const pageFaqs: Record<string, Faq[]> = {
+  "for-medical-representatives": [
+    {
+      q: "Can a new medical representative start a pharma marketing company without a factory?",
+      a: "Yes. An MR can market an existing range through a PCD franchise or contract with a manufacturer for an own-brand range. Confirm the requirements for your business activities with the relevant local authorities before you begin trading.",
+    },
+    {
+      q: "How much investment does an MR need for a first order?",
+      a: "The amount depends on the products, pack sizes and minimum quantities. Ask for an itemised quote, add delivery and setup costs, then budget for travel and the time between paying for stock and collecting payments.",
+    },
+    {
+      q: "What should I do if I have no sales history?",
+      a: "Start with one area. Ask stockists about monthly demand by pack size, compare their estimates with the quoted minimum order and check whether you can reorder before stock runs out.",
+    },
+  ],
   "start-your-pharma-business": [
     {
       q: "How do I start my own pharma company in India?",
-      a: "Decide who you will sell to, choose between PCD franchise and your own brand, register your firm with a drug licence and GST as your state requires, then pick a starting product list. SRL Global manufactures, tests, packs and dispatches the medicines, so you can focus on building your market.",
+      a: "Decide who you will sell to, choose between PCD franchise and your own brand, confirm licensing and tax requirements for your firm, then pick a starting product list. SRL Global manufactures, tests, packs and dispatches the medicines, so you can focus on building your market.",
     },
     {
       q: "Do I need a factory to start a pharma business?",
@@ -50,6 +64,14 @@ export const pageFaqs: Record<string, Faq[]> = {
     },
   ],
   "pcd-pharma-franchise": [
+    {
+      q: "How can I check PCD franchise availability and monopoly rights in my district?",
+      a: "Send SRL Global your state, district, target towns and product list. Ask for written confirmation of availability, exclusivity, duration and any order targets before committing. A location page alone does not guarantee territory rights.",
+    },
+    {
+      q: "What is the minimum investment for a PCD franchise?",
+      a: "Request a quote for your shortlist to calculate the opening order. Ask about minimum quantities, freight, payment terms and repeat orders. Include local selling costs and a reserve for stock replenishment in your budget.",
+    },
     {
       q: "What is a PCD pharma franchise?",
       a: "PCD stands for Propaganda Cum Distribution. A PCD franchise partner markets a pharma company's products in their own area, to doctors, chemists and hospitals, while the company manufactures and supplies the products. With SRL Global, we make, test, pack and dispatch; you build the market.",
@@ -65,12 +87,20 @@ export const pageFaqs: Record<string, Faq[]> = {
   ],
   "third-party-manufacturing": [
     {
+      q: "What is the minimum order quantity for third-party pharma manufacturing?",
+      a: "SRL Global confirms the minimum order quantity (MOQ) for each product on enquiry. Share the formulation, strength, dosage form and pack size. Ask for the minimum in both individual units and finished packs so you can compare quotes.",
+    },
+    {
+      q: "How long does it take to manufacture medicines under my brand?",
+      a: "Request a product-specific dispatch estimate. Confirm when the timeline starts, how long artwork approval, production and testing will take, and whether the estimate includes delivery to your city.",
+    },
+    {
       q: "What is third-party pharma manufacturing?",
       a: "Third-party manufacturing means a pharma company makes medicines that are sold under your brand name. You choose the products and approve the pack; SRL Global manufactures them in our facility, tests every batch and delivers them ready to sell, with a Certificate of Analysis.",
     },
     {
       q: "Can you manufacture my own composition?",
-      a: "Yes. Choose from our 2,000+ formulations or share the composition you need. Our team will confirm what is possible, share samples and pricing for your approval, and then manufacture to the agreed specifications with full batch documentation.",
+      a: "Share the composition for a feasibility check or choose from our catalogue. Our team will confirm what is possible, share samples and pricing for your approval, and then manufacture to the agreed specifications with full batch documentation.",
     },
     {
       q: "What documents do I get with each batch?",

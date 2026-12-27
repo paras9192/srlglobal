@@ -14,7 +14,7 @@ export function GET() {
     "",
     `> ${site.description}`,
     "",
-    `${site.name} ("${site.tagline}") is part of the SRL group, alongside ${site.sisterSite.name} (${site.sisterSite.url}). It offers PCD pharma franchise and third-party manufacturing of medicines under the partner's own brand, for doctors, hospitals, medical stores, distributors and first-time founders in India. The product list has ${totalProducts.toLocaleString("en-IN")}+ formulations. Contact: phone and WhatsApp ${site.phone}.`,
+    `${site.name} ("${site.tagline}") is part of the SRL group, alongside ${site.sisterSite.name} (${site.sisterSite.url}). It offers PCD pharma franchise and third-party manufacturing of medicines under the partner's own brand, for medical representatives, pharma companies, doctors, hospitals, medical stores, distributors and first-time founders in India. The product list has ${totalProducts.toLocaleString("en-IN")}+ formulations. Contact: phone and WhatsApp ${site.phone}.`,
     "",
     "## Pages",
     link("", "Home", "Start your own pharma business: services, audiences, packing, steps and enquiry form."),

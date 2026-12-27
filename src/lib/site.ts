@@ -6,7 +6,7 @@ export const site = {
   // TODO: confirm the domain. Set NEXT_PUBLIC_SITE_URL on the host to override.
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://global.srldrugs.com").replace(/\/$/, ""),
   description:
-    "Start your own pharma business with SRL Global: PCD pharma franchise and third-party manufacturing of medicines under your own brand, with world-class quality and packing.",
+    "Explore PCD pharma franchises in India or get medicines made under your brand. SRL Global works with medical representatives, distributors and pharma companies.",
   // Same sales line as SRL Life until SRL Global gets its own number.
   phone: "+91 94561 45087",
   phoneHref: "tel:+919456145087",
@@ -29,9 +29,10 @@ export const audienceMessages = {
   hospital: "Hello SRL Global, we want our own brand range for our hospital pharmacy.",
   store: "Hello SRL Global, I run a medical store and want to start my own brand.",
   distributor: "Hello SRL Global, I am a distributor and I am interested in your PCD franchise.",
+  mr: "Hello SRL Global, I am a medical representative starting a pharma company. Please help me compare PCD and own-brand costs. My district and preferred products are: ",
   founder: "Hello SRL Global, I want to start my own pharma company. Please guide me.",
-  pcd: "Hello SRL Global, I am interested in your PCD pharma franchise. Please share the product list and terms.",
-  thirdParty: "Hello SRL Global, I want to manufacture medicines under my own brand. Please share the details.",
+  pcd: "Hello SRL Global, Please check PCD franchise availability, minimum order and prices for my district. My district and preferred products are: ",
+  thirdParty: "Hello SRL Global, Please quote for third-party manufacturing under my brand, including MOQ, packing and dispatch time. Composition, strength, dosage form, pack size, quantity and destination: ",
   packing: "Hello SRL Global, I would like to see packing options and samples for my own brand.",
 } as const;
 
@@ -46,6 +47,7 @@ export const nav: NavItem[] = [
     label: "Who We Serve",
     href: "/#who-we-serve",
     children: [
+      { label: "Medical Representatives", href: "/for-medical-representatives" },
       { label: "Doctors & Clinics", href: "/for-doctors" },
       { label: "Hospitals & Nursing Homes", href: "/for-hospitals" },
       { label: "Medical Stores & Chemists", href: "/for-medical-stores" },
@@ -62,6 +64,7 @@ export const footerLinks = [
   { label: "PCD Pharma Franchise", href: "/pcd-pharma-franchise" },
   { label: "Third-Party Manufacturing", href: "/third-party-manufacturing" },
   { label: "Your Brand & Packing", href: "/your-brand-packaging" },
+  { label: "For Medical Representatives", href: "/for-medical-representatives" },
   { label: "For Doctors", href: "/for-doctors" },
   { label: "For Hospitals", href: "/for-hospitals" },
   { label: "For Medical Stores", href: "/for-medical-stores" },
@@ -76,6 +79,7 @@ export const footerLinks = [
 
 /** "I am a…" options on the enquiry form. */
 export const roleOptions = [
+  "Pharma Company / Brand Owner",
   "Doctor / Clinic",
   "Hospital / Nursing Home",
   "Medical Store / Chemist",

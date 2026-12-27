@@ -13,7 +13,7 @@ export function EnquiryForm() {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     const text = [
-      "Hello SRL Global, I want to start my own pharma business.",
+      "Hello SRL Global, please review my enquiry.",
       `Name: ${d.get("name")}`,
       `Phone: ${d.get("phone")}`,
       `City: ${d.get("city")}`,
@@ -51,7 +51,7 @@ export function EnquiryForm() {
         ))}
       </select>
       <label className="sr-only" htmlFor="message">Message</label>
-      <textarea id="message" name="message" rows={3} placeholder="Which products or how many brands are you planning? (optional)" className={`${input} sm:col-span-2`} />
+      <textarea id="message" name="message" rows={3} placeholder="PCD area or product, strength, pack size and quantity (optional)" className={`${input} sm:col-span-2`} />
       <button type="submit" className="btn btn-wa justify-center sm:col-span-2">
         <WhatsAppIcon /> Send on WhatsApp
       </button>
